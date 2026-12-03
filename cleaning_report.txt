@@ -1,0 +1,13 @@
+
+DATA CLEANING REPORT
+
+Input file: employees.csv
+Output file: cleaned_employees.csv
+
+Original rows: 5
+Final rows: 4
+Duplicates removed: 1
+Missing values before cleaning: 3
+Missing values after cleaning: 0
+
+Cleaning completed successfully!
