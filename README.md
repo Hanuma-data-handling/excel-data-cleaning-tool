@@ -1,31 +1,40 @@
-# Automated Data Cleaning Tool
+# Automated Excel and CSV Data Cleaning Tool
 
 ## Project Overview
-A Python-based tool that automatically cleans CSV files using Pandas.
+A Python-based data cleaning tool that automates cleaning of CSV and Excel files using Pandas.
 
 ## Features
-- Reads CSV files
+- Reads CSV and Excel files
 - Removes duplicate records
-- Identifies missing values
-- Fills missing numeric values using the column average
+- Detects missing values
+- Fills missing numerical values using the column average
 - Fills missing text values with "Unknown"
-- Saves cleaned CSV files
+- Saves cleaned files
 - Generates a cleaning report
 
 ## Technologies Used
 - Python
 - Pandas
-- CSV
+- OpenPyXL
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
 
 ## How to Run
 
-1. Install the required library:
+```bash
+python main.py
+```
 
-   `pip install -r requirements.txt`
+## Sample Dataset
+The project includes sample employee data containing duplicate records and missing values.
 
-2. Run the program:
+## Output
+- Cleaned CSV or Excel file
+- Cleaning report
 
-   `python main.py`
-
-# Project Purpose
-This project demonstrates Python programming and data-cleaning skills. It is designed to automate basic spreadsheet data-cleaning tasks.
+## Project Purpose
+This project demonstrates Python data processing, spreadsheet cleaning, and automation skills for practical data-cleaning tasks.
