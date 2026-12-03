@@ -1,10 +1,12 @@
 
 import pandas as pd
+import os
 
 def clean_data(filename):
 
+    # Step 1: Read CSV or Excel file
     if filename.endswith(".csv"):
-        df = pd.read_csv(filename)
+        df = pd.read_csv(filename, skipinitialspace=True)
 
     elif filename.endswith(".xlsx"):
         df = pd.read_excel(filename)
@@ -13,37 +15,66 @@ def clean_data(filename):
         print("Unsupported file format")
         return
 
-    print("Original Data:")
+    # Step 2: Handle empty spaces as missing values
+    df = df.replace(r"^\s*$", pd.NA, regex=True)
+
+    print("ORIGINAL DATA")
     print(df)
 
     original_rows = len(df)
 
+    # Step 3: Count missing values
+    missing_before = df.isnull().sum().sum()
+
+    # Step 4: Remove duplicate rows
     df = df.drop_duplicates()
 
     duplicates_removed = original_rows - len(df)
 
+    # Step 5: Fill missing values
     for col in df.columns:
+
         if pd.api.types.is_numeric_dtype(df[col]):
-            df[col] = df[col].fillna(df[col].mean())
+            average = df[col].mean()
+            df[col] = df[col].fillna(average)
+
         else:
             df[col] = df[col].fillna("Unknown")
 
+    # Step 6: Save cleaned file
+    output_file = "cleaned_" + os.path.basename(filename)
+
     if filename.endswith(".csv"):
-        output_file = "cleaned_" + filename
         df.to_csv(output_file, index=False)
 
     else:
-        output_file = "cleaned_" + filename
         df.to_excel(output_file, index=False)
 
-    print("\nCleaning Report")
-    print("Original rows:", original_rows)
-    print("Final rows:", len(df))
-    print("Duplicates removed:", duplicates_removed)
-    print("Saved file:", output_file)
+    # Step 7: Generate cleaning report
+    report = f"""
+DATA CLEANING REPORT
 
-    print("\nCleaned Data:")
+Input file: {filename}
+Output file: {output_file}
+
+Original rows: {original_rows}
+Final rows: {len(df)}
+Duplicates removed: {duplicates_removed}
+Missing values before cleaning: {missing_before}
+Missing values after cleaning: {df.isnull().sum().sum()}
+
+Cleaning completed successfully!
+"""
+
+    with open("cleaning_report.txt", "w") as file:
+        file.write(report)
+
+    # Step 8: Display results
+    print("\nCLEANED DATA")
     print(df)
 
+    print(report)
 
+
+# Run the program
 clean_data("employees.csv")
