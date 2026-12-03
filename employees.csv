@@ -1,1 +1,8 @@
 
+name,age,city,salary
+Ram,25,Delhi,30000
+Sita,,Mumbai,40000
+John,30,, 
+Ram,25,Delhi,30000
+Priya,22,Hyderabad,35000
+
