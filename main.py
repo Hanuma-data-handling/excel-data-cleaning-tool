@@ -1,20 +1,17 @@
 
 import pandas as pd
 
-data = {
-    "name": ["Ram", "Sita", "John", "Ram", "Priya"],
-    "age": [25, None, 30, 25, 22],
-    "city": ["Delhi", "Mumbai", None, "Delhi", "Hyderabad"],
-    "salary": [30000, 40000, None, 30000, 35000]
-}
-
-df = pd.DataFrame(data)
-
-df.to_csv("employees.csv", index=False)
-
 def clean_data(filename):
 
-    df = pd.read_csv(filename)
+    if filename.endswith(".csv"):
+        df = pd.read_csv(filename)
+
+    elif filename.endswith(".xlsx"):
+        df = pd.read_excel(filename)
+
+    else:
+        print("Unsupported file format")
+        return
 
     print("Original Data:")
     print(df)
@@ -31,15 +28,22 @@ def clean_data(filename):
         else:
             df[col] = df[col].fillna("Unknown")
 
-    df.to_csv("cleaned_employees.csv", index=False)
+    if filename.endswith(".csv"):
+        output_file = "cleaned_" + filename
+        df.to_csv(output_file, index=False)
+
+    else:
+        output_file = "cleaned_" + filename
+        df.to_excel(output_file, index=False)
 
     print("\nCleaning Report")
     print("Original rows:", original_rows)
     print("Final rows:", len(df))
     print("Duplicates removed:", duplicates_removed)
-    print("Cleaned file saved successfully!")
+    print("Saved file:", output_file)
 
     print("\nCleaned Data:")
     print(df)
+
 
 clean_data("employees.csv")
